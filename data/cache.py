@@ -36,8 +36,10 @@ def lookup(endpoint, params):
     """Return the saved entry (plain .json or compressed .json.gz), or None."""
     path = _path(endpoint, params)
     bundled = BUNDLED_CACHE_DIR / path.name
-    for candidate in (path, path.with_name(path.name + ".gz"),
-                      bundled, bundled.with_name(bundled.name + ".gz")):
+    candidates = [path, path.with_name(path.name + ".gz")]
+    if os.environ.get("DATA_CACHE_DIR") and CACHE_DIR == Path(os.environ["DATA_CACHE_DIR"]):
+        candidates += [bundled, bundled.with_name(bundled.name + ".gz")]
+    for candidate in candidates:
         if candidate.exists():
             try:
                 opener = gzip.open if candidate.suffix == ".gz" else open
