@@ -2,11 +2,13 @@
 import gzip
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
 
-CACHE_DIR = Path(__file__).parent / "cache"
+BUNDLED_CACHE_DIR = Path(__file__).parent / "cache"
+CACHE_DIR = Path(os.environ.get("DATA_CACHE_DIR", str(BUNDLED_CACHE_DIR)))
 
 
 class Cached(NamedTuple):
@@ -33,7 +35,9 @@ def _path(endpoint, params):
 def lookup(endpoint, params):
     """Return the saved entry (plain .json or compressed .json.gz), or None."""
     path = _path(endpoint, params)
-    for candidate in (path, path.with_name(path.name + ".gz")):
+    bundled = BUNDLED_CACHE_DIR / path.name
+    for candidate in (path, path.with_name(path.name + ".gz"),
+                      bundled, bundled.with_name(bundled.name + ".gz")):
         if candidate.exists():
             try:
                 opener = gzip.open if candidate.suffix == ".gz" else open

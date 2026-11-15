@@ -40,6 +40,13 @@ DEBUG = os.environ.get('DJANGO_DEBUG') == 'True'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
 
+if os.environ.get('VERCEL'):
+    if not os.environ.get('DATABASE_URL'):
+        raise ImproperlyConfigured('DATABASE_URL is required on Vercel; SQLite is not persistent.')
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 
 # Application definition
 
@@ -174,6 +181,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+TTS_CACHE_DIR = Path(os.environ.get('TTS_CACHE_DIR', str(BASE_DIR / 'tts_cache')))
 
 
 # Email

@@ -98,7 +98,7 @@ class TTSView(APIView):
         if not key:
             return _tts_error('tts_unavailable', 503)
         digest = hashlib.sha256(f'{TTS_MODEL}|{TTS_VOICE}|{lang}|{text}'.encode()).hexdigest()
-        cache = settings.BASE_DIR / 'tts_cache'
+        cache = settings.TTS_CACHE_DIR
         path = cache / f'{digest}.mp3'
         if not path.exists():
             from openai import OpenAI

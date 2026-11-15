@@ -48,3 +48,11 @@ Open: Listen depends on the phone's voices (Moroccan Arabic is rare; falls back 
 Done: items 1-4, 8, 9, 11, 12, 13 (engine action_steps/facts/required_crop, per-field answers, Darija farmer screens, Listen + audio script, compare cards). Tests: engine+cross-layer 178, Django 71, data 89, e2e 12 (on SQLite; see tests/report.md).
 Blocked: Supabase migrate to 0005 was refused by the tool's safety check; the owner must run it. Until then the backend on :8000 (Supabase) cannot load farms.
 Open: native review of docs/darija-review.md; record clips from docs/audio-script.md.
+# 2026-11-15 — naza_hack deployment repair
+
+Found: Vercel retained static-starter settings after Farm_app import, causing 404.
+Added Vite build/output configuration, Django WSGI API routing, production
+requirements, writable runtime caches, and explicit production database settings.
+Frontend build passes. Supabase session-pooler connectivity verified; migrations
+and deployment verification in progress.
+

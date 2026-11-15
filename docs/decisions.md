@@ -64,3 +64,11 @@ Every decision, its reason, and who approved it.
 | 2026-11-15 | Sky timelapse (public/sky.mp4, 4.2 MB) loops behind landing and app; glass panels (user's snippet adapted: green-tinted shadow, 62% white / dark variant, opaque fallback without backdrop-filter, 2px hover lift, none with reduced motion); Optimise tab is a 4-page wizard (Now, Soil, To plant, Goals) | User request | user |
 | 2026-11-15 | Voices: OpenAI gpt-4o-mini-tts (voice onyx) used once, offline, by scripts/make_audio.py to pre-record the 53 clips per language from docs/audio-script.md into frontend/public/audio/{ar,fr}; the app only plays the files (browser voice fallback). No API key in the app or server; openai SDK installed in the venv as a dev tool only | User asked to use this API; offline generation avoids per-farmer cost and key exposure | user |
 | 2026-11-15 | Voices at request time instead: POST /api/tts (logged-in only, max 4000 chars) sends the whole text to OpenAI gpt-4o-mini-tts (onyx, Darija/French/English instructions), key OPENAI_API_KEY in backend/.env, answers cached in backend/tts_cache; app order: server voice, recorded clips, phone voice. New runtime dependency openai | User request | user |
+# 2026-11-15 — Vercel production deployment
+
+Deploy the Vite build from frontend/dist and route /api to a Django WSGI function.
+Use the new naza_hack Supabase database through a dedicated safe_cycle_app login,
+with credentials in Vercel environment variables. Require DATABASE_URL on Vercel
+to prevent ephemeral SQLite storage. Read bundled source caches and write new
+cache/audio files under /tmp. Keep the existing scoring rules unchanged.
+
