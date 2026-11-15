@@ -6,8 +6,6 @@ from pathlib import Path
 
 import jsonschema
 
-import rasterio.errors
-
 from . import climatology, nasa_power, ndvi, region, soil_raster, soilgrids
 from .errors import OutsidePilotRegion, UpstreamUnavailable
 
@@ -79,7 +77,7 @@ def _load_soil(latitude, longitude):
         except soil_raster.NoLandPixel:
             raise OutsidePilotRegion(
                 f"Point {latitude}, {longitude} has no SoilGrids land pixel (sea or outside the data).")
-        except (rasterio.errors.RasterioError, OSError):
+        except (soil_raster.RasterioError, OSError):
             pass  # damaged raster: use the REST service below
         else:
             src = _source("soilgrids", "ISRIC SoilGrids",

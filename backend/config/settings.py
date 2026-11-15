@@ -182,7 +182,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-TTS_CACHE_DIR = Path(os.environ.get('TTS_CACHE_DIR', str(BASE_DIR / 'tts_cache')))
+TTS_CACHE_DIR = Path(os.environ['TTS_CACHE_DIR']) if os.environ.get('TTS_CACHE_DIR') else None
 
 
 # Email

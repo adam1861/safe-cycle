@@ -6,8 +6,14 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-import rasterio
-from rasterio.warp import transform
+try:
+    import rasterio
+    from rasterio.errors import RasterioError
+    from rasterio.warp import transform
+except ImportError:
+    # Serverless deployments without local GeoTIFFs use the existing REST/fallback path.
+    rasterio = None
+    RasterioError = OSError
 
 RASTER_DIR = Path(__file__).parent / "soil_rasters"
 IGH = "+proj=igh +lat_0=0 +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
@@ -28,7 +34,7 @@ def layer_path(prop, depth):
 
 
 def available():
-    return (RASTER_DIR / "manifest.json").exists() and all(
+    return rasterio is not None and (RASTER_DIR / "manifest.json").exists() and all(
         layer_path(p, d).exists() for p in PROPERTIES for d in DEPTHS)
 
 
