@@ -53,6 +53,14 @@ Open: native review of docs/darija-review.md; record clips from docs/audio-scrip
 Found: Vercel retained static-starter settings after Farm_app import, causing 404.
 Added Vite build/output configuration, Django WSGI API routing, production
 requirements, writable runtime caches, and explicit production database settings.
-Frontend build passes. Supabase session-pooler connectivity verified; migrations
-and deployment verification in progress.
+Frontend build passes. All Supabase migrations through farms/0005 applied;
+all 14 public app tables have RLS enabled. Production is READY at
+https://naza-hack.vercel.app. Contract/data tests: 117 passed. Engine/output tests:
+121 passed. Live browser tests: 12 passed (FR/EN/AR, farm setup, saved answers,
+recommendations, optimiser). At 375px, EN and AR have no horizontal overflow or
+browser exceptions. Test accounts removed. Latest production error scan: clean.
+Rasterio is optional on the serverless deployment, which has no local GeoTIFFs;
+SoilGrids REST/cache and the documented data-gap fallback remain available.
+OPENAI_API_KEY is not configured on this new project, so Listen uses its existing
+recorded/browser voice fallbacks.
 
