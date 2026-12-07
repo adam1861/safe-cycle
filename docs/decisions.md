@@ -93,3 +93,12 @@ GitHub description/topics and CI. Keep previous architecture notes marked as
 historical. Publishing, deleting hosted databases, rotating remote credentials
 and rewriting Git history are separate release operations, not part of this local
 conversion.
+
+
+## 2026-12-07 — demo release
+
+User authorised push and production review. Push the reviewed demo to main and
+use the existing Vercel Git integration for production. Verify both roles,
+FR/EN/AR, mobile RTL, real analysis/optimisation, and removal of account endpoints
+at the public URL. Keep repository visibility and hosted data unchanged. Publish
+the verified demo URL in the README and record review scope in tests/report.md.

@@ -10,6 +10,8 @@ Built for NASA Space Apps Challenge 2026 by Team SENIME · EMINES – UM6P.
 
 ## Explore the demo
 
+**[Open the live demo](https://naza-hack.vercel.app)** — no account required.
+
 Start with an illustrative two-field farm in the Saïss region. Use the **Explore as** selector in the header to switch between:
 
 - **Farmer:** a month-by-month action plan, crop comparisons, and plain-language explanations.

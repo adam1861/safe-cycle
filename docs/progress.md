@@ -83,3 +83,15 @@ Final verification: 252 engine/data/contract tests, 21 Django checks, 15 live HT
 integration tests and 11 browser tests passed (299 total). Production build and
 translation-key alignment passed. Gitleaks found no leaks in the reviewed working
 tree or reachable Git history. Fixed results-grid/SVG overflow at mobile widths.
+
+
+## 2026-12-07 — demo pushed and production reviewed
+
+User authorised pushing and reviewing the deployed demo. Pushed release 7ddeee5
+to origin/main; Vercel deployed it to naza-hack.vercel.app (READY). Production
+verification: 11 browser tests and 15 API tests passed, retired account/storage
+routes return 404, and visual checks confirmed Advisor evidence and mobile Arabic
+results. No browser exceptions or unexpected runtime errors; negative tests log
+expected out-of-region validation errors. No external log drains are configured.
+Added the verified live-demo link to README. Repository remains private and no
+hosted database data or credentials were deleted.

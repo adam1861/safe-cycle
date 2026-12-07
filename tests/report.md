@@ -20,7 +20,24 @@ Farmer/Advisor results, mobile RTL, field independence/reset, optional farm setu
 with simulated GPS, settings and the real multi-parcel optimiser. No account or
 farm-record API writes are involved. The screenshot in `docs/images/demo.png` is
 from this running demo. See [the security audit](../docs/security-audit.md) for
-scope and limitations. No public deployment was performed.
+scope and limitations.
+
+## Production review — 2026-12-07
+
+Release `7ddeee5` deployed successfully to https://naza-hack.vercel.app through
+Vercel's Git integration (production, READY; build approximately 31 seconds).
+All 11 browser tests and 15 live API tests passed against that production URL.
+A separate visual walkthrough checked the dashboard, Advisor evidence/climate,
+and Farmer action plan in Arabic at 375px. No browser exceptions or static mock
+banner; Arabic document direction was RTL and page width stayed at 375px.
+Retired token, registration, farm, field, result and speech endpoints return 404.
+
+Runtime review found only the expected out-of-region validation errors generated
+by the negative API tests; no unexpected application errors were observed during
+this review. Vercel runtime logs are available; no external log drains are
+configured. This was a functional and responsive-layout review, not a load test
+or complete accessibility audit. The existing production bundle-size warning is
+unchanged. Repository visibility remains private.
 
 ---
 
