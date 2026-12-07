@@ -102,3 +102,18 @@ use the existing Vercel Git integration for production. Verify both roles,
 FR/EN/AR, mobile RTL, real analysis/optimisation, and removal of account endpoints
 at the public URL. Keep repository visibility and hosted data unchanged. Publish
 the verified demo URL in the README and record review scope in tests/report.md.
+
+## 2026-12-07 — recruiter-facing public portfolio
+
+User explicitly authorised resolving the recruiter-facing gaps, including public
+visibility, repository naming, ownership presentation, badges and licensing.
+Rename the GitHub repository to adam1861/safe-cycle; keep the existing Vercel demo
+hostname and update clone/badge links. Publish after the updated source and
+reachable history pass the credential scan.
+
+Put the live demo, engineering evidence, verified test counts and personal
+contribution before local setup. Attribute Adam Lachkar's formulation only as
+supported by the existing build summary/decision log; preserve Team SENIME and
+original commit authors, and disclose AI coding assistance. Add the MIT licence
+for original project code, while retaining third-party licences and listing data,
+map and font attribution in NOTICE.md. No scoring or application changes.

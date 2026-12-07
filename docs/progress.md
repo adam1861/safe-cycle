@@ -95,3 +95,16 @@ results. No browser exceptions or unexpected runtime errors; negative tests log
 expected out-of-region validation errors. No external log drains are configured.
 Added the verified live-demo link to README. Repository remains private and no
 hosted database data or credentials were deleted.
+
+## 2026-12-07 — recruiter-facing public portfolio
+
+User authorised the full repository presentation update. Renamed the repository
+to safe-cycle, updated its description/topics and clone links, moved the live-demo
+link and engineering/test evidence to the top of README, and added a sourced
+personal contribution section with team/AI-assistance attribution. Added the MIT
+licence and third-party notice file. Public visibility is part of this authorised
+release; prior private-status notes describe earlier checkpoints.
+
+Validation: documentation links, badge target, Git whitespace checks, current
+working-tree and reachable-history credential scans. Application code unchanged;
+the existing production browser/API verification remains applicable.

@@ -23,7 +23,7 @@ gitleaks git . --log-opts='--all' --redact
 The added CI scans history and runs demo checks on pushes and pull requests.
 No credential scanner can prove that every sensitive value is absent. This audit
 does not inspect GitHub Actions secrets, hosting environment variables, hosted
-database contents, other clones, or unreachable Git objects. Repository visibility
-remains private, and this conversion does not revoke old credentials or delete
-hosted data. Remove obsolete hosting secrets and retire old services separately
+database contents, other clones, or unreachable Git objects. The repository was private during the conversion audit; the owner subsequently
+authorised a public portfolio release and another pre-publication scan. The
+conversion does not revoke old credentials or delete hosted data. Remove obsolete hosting secrets and retire old services separately
 before publishing the updated deployment.
