@@ -42,3 +42,10 @@ web-build/
 .idea/
 .DS_Store
 /backend/tts_cache/
+
+# Private keys and database export artifacts
+*.pem
+*.pfx
+*.dump
+*.sql.gz
+*.db

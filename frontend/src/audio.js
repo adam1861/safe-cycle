@@ -1,7 +1,6 @@
-// Spoken help. First the server voice for the whole text (/api/tts, OpenAI), then recorded clips: /audio/{lang}/{id}.mp3 (see docs/audio-script.md). A
+// Spoken help using bundled recorded clips: /audio/{lang}/{id}.mp3 (see docs/audio-script.md). A
 // sentence is a list of clip ids (e.g. month_11, to, month_12, act_sow, crop_wheat). If any clip of
 // that sentence is missing, the browser's speech voice reads the text instead.
-import { speechAudio } from './api.js';
 
 const exists = new Map();
 let current = null; // the Audio element or utterance playing now
@@ -45,19 +44,15 @@ function playUrls(urls, onEnd) {
   next();
 }
 
-// Server voice for the whole text, else the clips if they all exist, else the phone's voice.
-// Returns 'server', 'clips', 'voice' or 'none'.
+// Play bundled clips when available, otherwise use the browser voice.
+// Returns 'clips', 'voice' or 'none'.
 export async function say(lang, clipIds, text, onEnd = () => {}) {
   stopAudio();
   const mine = seq;
-  const url = await speechAudio(text, lang);
-  if (mine !== seq) { if (url) URL.revokeObjectURL(url); return 'server'; }
-  if (url) {
-    playUrls([url], () => { URL.revokeObjectURL(url); onEnd(); });
-    return 'server';
-  }
   const urls = clipIds.map((id) => `/audio/${lang}/${id}.mp3`);
-  if (urls.length && (await Promise.all(urls.map(hasClip))).every(Boolean)) {
+  const clipsAvailable = urls.length && (await Promise.all(urls.map(hasClip))).every(Boolean);
+  if (mine !== seq) return 'none';
+  if (clipsAvailable) {
     playUrls(urls, onEnd);
     return 'clips';
   }

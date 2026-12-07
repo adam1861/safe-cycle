@@ -38,7 +38,7 @@ Open: superuser not created yet (waiting for the user's credentials). The dev se
 ## 2026-11-15 — farm setup wizard (lead, branch farm-setup)
 Done: 5-step farm wizard (FR/AR/EN, RTL), /api/farms/, migrations 0003-0004 (applied to local SQLite only). Tests: Django 66 OK (9 new), 76 cross-layer; wizard checked end to end in a browser (GPS simulated) on SQLite.
 Waiting: approval to run `migrate` on Supabase (adds farms_farm table + 2 nullable columns on farms_field); e2e suite runs through :8000, which now uses Supabase, so it needs that migration first. Second wizard: waiting for the user's spec. Soil names (Tirs, Rmel, Hamri) need a native check.
-Update: Supabase migrated to 0004 with user approval (RLS check: no table without RLS). Account "hammou" (created in local SQLite before :8000 switched to Supabase) copied to Supabase with its 2 fields and 2 plans. e2e: 9 passed against Supabase; the e2e users it created were deleted.
+Update: Supabase migrated to 0004 with user approval (RLS check: no table without RLS). A development account was migrated; personal account details have been removed from this public log. e2e: 9 passed against Supabase; the e2e users it created were deleted.
 
 ## 2026-11-15 — results redesign, two tabs, calendar fix (lead, branch farm-setup)
 Done: engine calendar fix + soil_steps + allowed_crops (contract updated); setup wizard 4 steps, map first; My farm / Optimisation tabs; new results (Life of your field, verdicts, Listen, Play, Compare strips, Details); /unslop polish pass (4px grid, plural-safe copy, single highlight in Compare). Found and fixed: allowed_crops with 1-2 crops returned a 500 (fewer than 3 strategies). Tests: engine + cross-layer 171, Django 69, e2e 9 (on Supabase; e2e users deleted). Checked at 375px in EN and AR RTL, no horizontal scroll.
@@ -64,3 +64,22 @@ SoilGrids REST/cache and the documented data-gap fallback remain available.
 OPENAI_API_KEY is not configured on this new project, so Listen uses its existing
 recorded/browser voice fallbacks.
 
+
+## 2026-12-07 — portfolio demo conversion
+
+Implemented a login-free, database-free demo with Farmer/Advisor selection in the
+header, illustrative sample fields, optional in-memory farm setup and reset.
+Removed account/server persistence and credential-dependent speech paths; kept the
+live environmental pipeline, scorer and optimiser. Updated the public README,
+contribution/security documentation, GitHub description/topics, and added CI.
+Removed a development-account name from current documentation. Historical design
+notes are retained and identified as superseded.
+
+Verification and audit results are recorded in tests/report.md and
+docs/security-audit.md. Repository visibility remains private; source changes have
+not been pushed or deployed. Existing hosted services/data have not been deleted.
+
+Final verification: 252 engine/data/contract tests, 21 Django checks, 15 live HTTP
+integration tests and 11 browser tests passed (299 total). Production build and
+translation-key alignment passed. Gitleaks found no leaks in the reviewed working
+tree or reachable Git history. Fixed results-grid/SVG overflow at mobile widths.

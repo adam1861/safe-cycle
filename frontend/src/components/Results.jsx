@@ -123,10 +123,10 @@ function CompareCards({ strategies, selected, onPick }) {
 const TABS = ['plan', 'compare', 'details'];
 const DETAILS = ['options', 'climate', 'history', 'space', 'soil', 'whatif'];
 
-export default function Results({ data, features, form, soil, onPrint }) {
+export default function Results({ data, features, form, soil, onPrint, initialTab = 'plan' }) {
   const { t, tm } = useI18n();
   const [openId, setOpenId] = useState(null);
-  const [tab, setTab] = useState('plan');
+  const [tab, setTab] = useState(initialTab);
   const [sub, setSub] = useState('options');
   const [selId, setSelId] = useState(data.strategies[0].id);
   const selected = data.strategies.find((s) => s.id === selId) ?? data.strategies[0];

@@ -1,3 +1,29 @@
+# Demo verification — 2026-12-07
+
+Current architecture: public demo with no authentication or database. Earlier
+reports below describe the retired application and are retained as history.
+
+| Check | Result |
+|---|---|
+| Engine, data, schema, output and integration unit suites | 252 passed |
+| Django API and stateless-demo checks (`manage.py test rotation`) | 21 passed |
+| Live HTTP integration tests for features, strategies and optimiser | 15 passed |
+| Browser flows (FR / EN / AR, roles, mobile, setup, reset, optimiser) | 11 passed |
+| Vite production build | Passed; existing main-chunk size warning remains |
+| Django system checks and `git diff --check` | Passed |
+| Gitleaks working tree and reachable Git history | No leaks detected |
+
+Local verification used the real API at `127.0.0.1:8000` and Vite at
+`127.0.0.1:3100` (other applications already occupied ports 3000 and 3001).
+Browser checks exercise French/English/Arabic planning without credentials,
+Farmer/Advisor results, mobile RTL, field independence/reset, optional farm setup
+with simulated GPS, settings and the real multi-parcel optimiser. No account or
+farm-record API writes are involved. The screenshot in `docs/images/demo.png` is
+from this running demo. See [the security audit](../docs/security-audit.md) for
+scope and limitations. No public deployment was performed.
+
+---
+
 # QA report
 
 ## Update 2026-11-15 (lead): fixes round (items 1, 2, 4, 8)

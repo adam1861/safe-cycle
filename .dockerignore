@@ -8,3 +8,10 @@ backend/.env
 data/cache
 data/soil_rasters
 .git
+
+**/.env
+**/.env.*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.pem
+**/*.key

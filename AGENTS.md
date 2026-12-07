@@ -23,7 +23,7 @@ engine/optimize/ model.py (Pyomo + HiGHS MILP)  →  multi-parcel plans (optimiz
         │
         ▼
 backend/rotation/ Django REST views: GET /api/features, POST /api/strategies, POST /api/optimize
-backend/farms/    user accounts (JWT via /api/token/, /api/register/) and saved fields
+No accounts or database: farm inputs and plans exist only in browser memory.
         │
         ▼
 frontend/src/api.js  →  React components  →  the farmer
@@ -37,7 +37,7 @@ frontend/src/api.js  →  React components  →  the farmer
 | `data/` | Fetches and harmonises climate, soil, NDVI for a lat/lon | `pipeline.py` (entry), `nasa_power.py`, `et0.py` (FAO-56), `climatology.py`, `soilgrids.py`, `soil_raster.py`, `ndvi.py`, `region.py` (Morocco box), `cache.py` |
 | `engine/` | Transparent scoring of rotations | `scorer.py` (entry), `rules.py`, `weights.yaml`, `crops.yaml`, `economics.yaml`, `season_calendar.py`, `messages.py` + `templates.py` (text shown to farmers) |
 | `engine/optimize/` | MILP optimiser | `api.py` (entry), `model.py`, `objectives.py`, `windows.py`, `METHOD.md` (the maths) |
-| `backend/` | Django project | `config/settings.py`, `config/urls.py`, `rotation/views.py`, `rotation/validation.py`, `farms/models.py` |
+| `backend/` | Django project | `config/settings.py`, `config/urls.py`, `rotation/views.py`, `rotation/validation.py` |
 | `frontend/` | React + Vite | `src/api.js` (all HTTP calls), `src/App.jsx`, `src/components/`, `src/i18n/{fr,ar,en}.js` |
 | `tests/` | Cross-layer tests (API, contracts, integration, e2e) | `report.md` |
 | `deploy/` | Docker files and nginx config | used by `docker-compose.yml` |
@@ -79,7 +79,8 @@ an entry in the data gaps list.
 - No invented numbers. Unknown → `null` + data gap.
 - Frost and heat are warnings, not score points.
 - Scores are relative comparisons, not yield predictions.
-- Secrets only in `backend/.env` (see `.env.example`); never commit it.
+- Optional settings only in `backend/.env` (see `.env.example`); never commit it.
+- Keep the demo stateless: no login, account tokens, or database. Header roles are viewing preferences, not access control.
 - Log every decision in `docs/decisions.md` and update `docs/progress.md`.
 
 ## 6. Run and test
@@ -87,7 +88,7 @@ an entry in the data gaps list.
 ```bash
 # backend
 cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp ../.env.example .env && .venv/bin/python manage.py migrate
+# No credentials, database or migrations needed.
 .venv/bin/python manage.py runserver          # :8000
 
 # frontend

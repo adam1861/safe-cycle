@@ -1,3 +1,5 @@
+> Historical implementation notes. The current public demo removes authentication and database storage; see [README](../README.md) for the supported setup.
+
 # Plan: crop-rotation decision-support MVP (Saïss)
 
 Status: **approved by the user on 2026-11-14** (all six decisions in section 5 as written). Written by the lead.

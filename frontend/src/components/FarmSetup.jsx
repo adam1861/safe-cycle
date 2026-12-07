@@ -91,8 +91,8 @@ export function SoilWords({ soil, features }) {
 const toNumber = (text) => Number(String(text).replace(',', '.'));
 const validSize = (text) => String(text).trim() !== '' && toNumber(text) > 0 && toNumber(text) <= 10000;
 
-// First wizard after sign-up: describe the farm once (name, fields, soil, place).
-export default function FarmSetup({ head, onDone }) {
+// Optional demo setup: kept in memory until the page reloads.
+export default function FarmSetup({ head, onDone, onCancel }) {
   const { t } = useI18n();
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
@@ -172,6 +172,7 @@ export default function FarmSetup({ head, onDone }) {
       <main>
         <div className="wizard farm-setup">
           <h1>{t('ui.farm_title')}</h1>
+          <button type="button" className="btn-text" onClick={onCancel}>{t('ui.back')}</button>
           <nav className="progress" aria-label={t('ui.step_of', { n: step + 1, total: STEPS.length })}>
             <p className="progress-text">{t('ui.step_of', { n: step + 1, total: STEPS.length })}</p>
             <ol style={{ gridTemplateColumns: `repeat(${STEPS.length}, 1fr)` }}>
@@ -250,7 +251,7 @@ export default function FarmSetup({ head, onDone }) {
           <div className="wizard-nav">
             {step > 0 && <button type="button" className="btn btn-quiet" onClick={back}>{t('ui.back')}</button>}
             <button type="button" className="btn btn-primary" disabled={saving} onClick={next}>
-              {saving ? t('ui.loading') : step < STEPS.length - 1 ? t('ui.next') : t('ui.farm_save')}
+              {saving ? t('ui.loading') : step < STEPS.length - 1 ? t('ui.next') : t('ui.demo_setup_done')}
             </button>
           </div>
         </div>

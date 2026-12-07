@@ -1,3 +1,5 @@
+> Historical implementation notes. The current public demo removes authentication and database storage; see [README](../README.md) for the supported setup.
+
 # Build summary: Cycle Sûr / Safe Cycle / دورة آمنة
 
 NASA Space Apps Challenge 2026, "Field Shift: Adapting Farms with NASA Data".

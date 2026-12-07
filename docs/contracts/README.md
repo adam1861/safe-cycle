@@ -1,11 +1,12 @@
 # Contracts
 
 The single source of truth for how the parts talk to each other. Change only
-with human approval (see CLAUDE.md).
+with team review (see AGENTS.md).
 
 | File | What it defines |
 |------|-----------------|
 | `features.schema.json` | Climate + soil features for one point (output of data/) |
+| `optimize.schema.json` | Multi-parcel optimiser request and response |
 | `strategy.schema.json` | `StrategyRequest` (input) and `StrategyResponse` (output of engine/) |
 
 ## Who owns what

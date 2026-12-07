@@ -200,3 +200,21 @@ class OptimizeRealSmokeTest(SimpleTestCase):
         self.assertEqual({p['id'] for p in data['parcels']}, {'A', 'B'})
         self.assertIn('irrigation_need_m3_per_year', data['totals'])
         self.assertGreater(data['totals']['gross_revenue_mad_per_year'], 0)
+
+
+class StatelessDemoTests(SimpleTestCase):
+    """These checks forbid database access through Django's SimpleTestCase."""
+
+    def test_account_and_admin_routes_are_removed(self):
+        client = APIClient()
+        for path in ('/admin/', '/api/token/', '/api/token/refresh/', '/api/register/',
+                     '/api/farms/', '/api/fields/', '/api/results/', '/api/tts/'):
+            with self.subTest(path=path):
+                self.assertEqual(client.post(path, {}, format='json').status_code, 404)
+
+    def test_no_persistence_or_authentication_is_configured(self):
+        from django.conf import settings
+        self.assertEqual(settings.DATABASES['default']['ENGINE'], 'django.db.backends.dummy')
+        self.assertEqual(settings.REST_FRAMEWORK['DEFAULT_AUTHENTICATION_CLASSES'], [])
+        for app in ('farms', 'django.contrib.auth', 'django.contrib.sessions', 'django.contrib.admin'):
+            self.assertNotIn(app, settings.INSTALLED_APPS)

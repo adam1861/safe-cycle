@@ -72,3 +72,24 @@ with credentials in Vercel environment variables. Require DATABASE_URL on Vercel
 to prevent ephemeral SQLite storage. Read bundled source caches and write new
 cache/audio files under /tmp. Keep the existing scoring rules unchanged.
 
+
+## 2026-12-07 — public portfolio demo
+
+User requested a showcase version without authentication or a database. Remove the
+farms app, account/admin/token endpoints, JWT and PostgreSQL dependencies, and
+startup migrations. Django uses the dummy database backend so persistence attempts
+fail immediately. The existing environmental pipeline, scoring rules and MILP
+remain unchanged; no API contract or agronomic weight changes are introduced.
+
+Header roles (Farmer and Advisor) are viewing preferences. Farmer results open on
+the action plan; Advisor results open on evidence and scoring. Both retain access
+to the full demo. Start with explicitly illustrative sample fields; custom farm
+setup and field answers live only in React state and reset on reload. Keep live
+analysis as the default and clearly label opt-in static fixtures.
+
+Remove the unused credential-dependent speech request path; retain bundled audio
+and browser speech. Improve README, contribution/security guidance, screenshot,
+GitHub description/topics and CI. Keep previous architecture notes marked as
+historical. Publishing, deleting hosted databases, rotating remote credentials
+and rewriting Git history are separate release operations, not part of this local
+conversion.
